@@ -47,3 +47,25 @@ describe('valuation', () => {
     expect(estimateValue(bad, [], now, poor).likely).toBeLessThan(estimateValue(bad, [], now).likely);
   });
 });
+
+describe('marché', () => {
+  const v: Vehicle = { ...base, currentKm: 80000, comps: [] };
+  const comp = (price: number, km: number) => ({ id: String(price), price, km, date: '2024-01-01' });
+  it('sans annonce ni prix : aucune estimation', () => {
+    expect(estimateValue({ ...v, purchasePrice: 0 }).source).toBe('none');
+  });
+  it('utilise la médiane des annonces', () => {
+    const e = estimateValue({ ...v, comps: [comp(9000, 80000), comp(10000, 80000), comp(11000, 80000)] });
+    expect(e.source).toBe('market');
+    expect(e.count).toBe(3);
+    expect(e.likely).toBe(Math.round(10000 * (1 - DEFAULT_PARAMS.askingMargin)));
+  });
+  it('corrige l’écart de km', () => {
+    const fewer = estimateValue({ ...v, comps: [comp(10000, 40000)] }).likely;
+    const same = estimateValue({ ...v, comps: [comp(10000, 80000)] }).likely;
+    expect(fewer).toBeLessThan(same);
+  });
+  it('ignore le marché si le véhicule est vendu', () => {
+    expect(estimateValue({ ...v, soldDate: '2024-01-01', soldPrice: 7000, comps: [comp(20000, 1000)] }).source).toBe('model');
+  });
+});

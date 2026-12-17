@@ -8,6 +8,16 @@ export interface Attachment {
   blob: Blob;
 }
 
+/** Annonce comparable relevée sur le marché. */
+export interface Comparable {
+  id: string;
+  price: number; // prix affiché de l'annonce
+  km: number;
+  year?: number; // année de mise en circulation de l'annonce
+  note?: string;
+  date: string; // date de relevé
+}
+
 export interface Vehicle {
   id?: number;
   name: string;
@@ -24,6 +34,7 @@ export interface Vehicle {
   photo?: Blob;
   soldDate?: string;
   soldPrice?: number;
+  comps?: Comparable[];
 }
 
 export interface Entry {

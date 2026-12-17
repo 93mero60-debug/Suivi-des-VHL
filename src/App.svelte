@@ -4,13 +4,14 @@
   import Carousel from './components/Carousel.svelte';
   import Dashboard from './components/Dashboard.svelte';
   import Timeline from './components/Timeline.svelte';
+  import Market from './components/Market.svelte';
   import Reminders from './components/Reminders.svelte';
   import VehicleForm from './components/VehicleForm.svelte';
   import EntryForm from './components/EntryForm.svelte';
   import Settings from './components/Settings.svelte';
   import type { Entry, Vehicle } from './lib/types';
 
-  type Tab = 'bilan' | 'historique' | 'rappels';
+  type Tab = 'bilan' | 'marche' | 'historique' | 'rappels';
   let tab = $state<Tab>('bilan');
   let vehicleForm = $state<{ v?: Vehicle } | null>(null);
   let entryForm = $state<{ e?: Entry } | null>(null);
@@ -41,10 +42,12 @@
     <Carousel onedit={(x) => (vehicleForm = { v: x })} />
     <nav class="tabs" style="margin:16px 0">
       <button class:on={tab === 'bilan'} onclick={() => (tab = 'bilan')}>Bilan</button>
+      <button class:on={tab === 'marche'} onclick={() => (tab = 'marche')}>Marché</button>
       <button class:on={tab === 'historique'} onclick={() => (tab = 'historique')}>Historique</button>
       <button class:on={tab === 'rappels'} onclick={() => (tab = 'rappels')}>Rappels</button>
     </nav>
-    {#if tab === 'bilan'}<Dashboard vehicle={v} />{/if}
+    {#if tab === 'bilan'}<Dashboard vehicle={v} ongo={() => (tab = 'marche')} />{/if}
+    {#if tab === 'marche'}<Market vehicle={v} />{/if}
     {#if tab === 'historique'}<Timeline vehicle={v} onedit={(e) => (entryForm = { e })} />{/if}
     {#if tab === 'rappels'}<Reminders vehicle={v} />{/if}
     <button class="fab" aria-label="Ajouter une dépense" onclick={() => (entryForm = {})}>+</button>

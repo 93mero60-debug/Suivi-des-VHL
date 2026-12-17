@@ -38,6 +38,10 @@ class Store {
     this.selectedId = id;
     await this.load();
   }
+  async saveComps(vehicleId: number, comps: Vehicle['comps']) {
+    await db.vehicles.update(vehicleId, { comps: $state.snapshot(comps) });
+    await this.load();
+  }
   async deleteVehicle(id: number) {
     await db.entries.where('vehicleId').equals(id).delete();
     await db.reminders.where('vehicleId').equals(id).delete();

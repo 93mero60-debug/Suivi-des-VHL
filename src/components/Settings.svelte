@@ -106,6 +106,7 @@
 
     <section class="sec">
       <h3>Estimation de la valeur</h3>
+      <p class="muted">La valeur réelle vient des annonces saisies (onglet Marché). Les réglages ci-dessous servent à corriger les annonces et à l'estimation approximative.</p>
       <p class="muted">Réglez le modèle de décote d'après les annonces que vous observez. Exemple : voiture de 5 ans, 75 000 km, achetée {money(15000)} il y a 2 ans → <strong>{money(preview.likely)}</strong> ({money(preview.low)} – {money(preview.high)}).</p>
       {#each kinds as [k, l]}
         {@const o = d.valuation.kinds[k]}
@@ -124,6 +125,7 @@
       </div>
       <div class="two">
         <label>Perte / 10 000 km en trop (%)<input type="number" step="0.5" min="0" max="15" value={pct(d.valuation.kmPenaltyPer10k)} oninput={(e) => num(e, (v) => (d.valuation.kmPenaltyPer10k = v), 0, 15, 100)} /></label>
+        <label>Marge de négociation (%)<input type="number" step="0.5" min="0" max="25" value={pct(d.valuation.askingMargin)} oninput={(e) => num(e, (v) => (d.valuation.askingMargin = v), 0, 25, 100)} /></label>
         <label>Bonus entretien max (%)<input type="number" step="0.5" min="0" max="15" value={pct(d.valuation.maintenanceBonusMax)} oninput={(e) => num(e, (v) => (d.valuation.maintenanceBonusMax = v), 0, 15, 100)} /></label>
       </div>
       <button class="btn ghost sm" onclick={() => confirm('Rétablir les réglages d’estimation par défaut ?') && settings.resetValuation()}>Rétablir les valeurs par défaut</button>
